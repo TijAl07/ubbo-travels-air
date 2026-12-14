@@ -1282,3 +1282,213 @@ input[readonly]:focus {
   outline: none;
   box-shadow: none;
 }
+.information-container,
+.booking-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Keep the information form and booking review centered and contained. */
+.information-card,
+.booking-review-card {
+  box-sizing: border-box;
+  width: min(100%, 850px);
+  padding: 24px;
+  border: 1px solid #d9e0e8;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.information-card h2,
+.booking-review-card h2 {
+  margin: 0 0 16px;
+  color: var(--navy, #102a4c);
+}
+
+/* The heading spans the screen; the form below remains contained. */
+.information-heading {
+  position: static;
+  left: auto;
+  transform: none;
+  box-sizing: border-box;
+  width: 100vw;
+  max-width: none;
+  margin: 0 0 24px;
+  padding: 26px;
+  background: var(--navy, #102a4c);
+  color: #fff;
+  text-align: left;
+}
+
+.information-heading h1 {
+  margin: 0 0 8px;
+  color: #fff;
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+}
+
+.information-heading > p:not(.trip-preview) {
+  margin: 0;
+  color: #dce5f0;
+  line-height: 1.6;
+}
+
+.information-heading .trip-preview {
+  display: inline-block;
+  margin: 18px 0 0;
+  padding: 10px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--amber, #f5aa32);
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.information-page {
+  width: 100%;
+  padding-bottom: 48px;
+  overflow-x: hidden;
+}
+
+.information-container {
+  width: min(100% - 32px, 1000px);
+  margin-inline: auto;
+}
+
+.information-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.booking-field {
+  min-width: 0;
+}
+
+.booking-field input,
+.booking-field select,
+.booking-field textarea {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+}
+
+.passenger-heading {
+  margin-top: 28px !important;
+}
+
+.passenger-detail-card,
+.passenger-review-card {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  margin: 0 0 18px;
+  padding: 16px;
+  border: 1px solid #d9e0e8;
+  border-radius: 10px;
+}
+
+.passenger-detail-card legend {
+  padding: 0 6px;
+  color: var(--navy, #102a4c);
+  font-weight: 700;
+}
+
+.information-submit,
+.booking-submit {
+  display: inline-block;
+  margin-top: 20px;
+}
+
+.review-list {
+  display: grid;
+  grid-template-columns: minmax(130px, 0.5fr) minmax(0, 1fr);
+  gap: 9px 16px;
+  margin: 0 0 24px;
+}
+
+.review-list dt {
+  color: var(--muted, #65758b);
+}
+
+.review-list dd {
+  min-width: 0;
+  margin: 0;
+  color: var(--navy, #102a4c);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.trip-preview {
+  color: var(--muted, #65758b);
+}
+
+@media (max-width: 700px) {
+  .information-container {
+    width: min(100% - 24px, 600px);
+  }
+
+  .information-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .passenger-detail-card {
+    padding: 14px;
+  }
+}
+
+@media (max-width: 560px) {
+  .information-card,
+  .booking-review-card {
+    padding: 18px;
+  }
+
+  .information-heading {
+    padding: 20px 16px;
+    border-radius: 0;
+  }
+
+  .information-heading .trip-preview {
+    display: block;
+    font-size: 0.9rem;
+  }
+
+  .review-list {
+    grid-template-columns: 1fr;
+    gap: 3px;
+  }
+
+  .review-list dd {
+    margin-bottom: 9px;
+  }
+
+  .information-submit,
+  .booking-submit {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+@media (max-width: 380px) {
+  .information-container {
+    width: calc(100% - 16px);
+  }
+
+  .information-card {
+    padding: 14px;
+  }
+
+  .booking-field input,
+  .booking-field select,
+  .booking-field textarea {
+    min-width: 0;
+    font-size: 0.95rem;
+  }
+}
+.information-heading h1,
+.information-heading p {
+  margin-left: 29px !important;
+  text-align: left !important;
+}

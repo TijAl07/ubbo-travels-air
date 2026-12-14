@@ -26,283 +26,218 @@
     </header>
 
     <main class="booking-page">
-      <section class="booking-hero">
+      <section class="page-head">
         <div class="container">
-          <p class="booking-eyebrow">UBBO TRAVELS</p>
-          <h1>Request a flight</h1>
-          <p>
-            Choose your travel preferences and our team will confirm available
-            flights and fares.
-          </p>
+          <h1>Review your booking</h1>
+          <p>Check the trip and passenger details before continuing.</p>
         </div>
       </section>
 
       <section class="booking-section">
         <div class="container booking-container">
-          <form class="booking-card" id="bookingRequestForm">
-           <h2>Your trip</h2>
+          <article class="booking-card booking-review-card">
+            <h2>Trip details</h2>
+            <dl id="reviewTrip" class="review-list"></dl>
 
-<p class="booking-trip-type">
-  Trip type: <strong id="bookingTrip"></strong>
-</p>
+            <h2>Contact person</h2>
+            <dl id="reviewContact" class="review-list"></dl>
 
-<section class="booking-flight-summary">
-  <h3>Departure flight</h3>
-  <div class="booking-grid booking-readonly">
-    <label class="booking-field">
-      From
-      <input id="bookingFrom" readonly />
-    </label>
-    <label class="booking-field">
-      To
-      <input id="bookingTo" readonly />
-    </label>
-    <label class="booking-field">
-      Departure date
-      <input id="bookingDeparture" readonly />
-    </label>
-    <label class="booking-field">
-      Departure time
-      <input id="bookingDepartureTime" readonly />
-    </label>
-    <label class="booking-field">
-      Cabin class
-      <input id="bookingCabin" readonly />
-    </label>
-    <label class="booking-field">
-      Departure fare
-      <input id="bookingDeparturePrice" readonly />
-    </label>
-  </div>
-</section>
+            <h2>Passengers</h2>
+            <div id="reviewPassengers"></div>
 
-<section
-  class="booking-flight-summary"
-  id="bookingReturnDetails"
-  hidden
->
-  <h3>Return flight</h3>
-  <div class="booking-grid booking-readonly">
-    <label class="booking-field">
-      From
-      <input id="bookingReturnFrom" readonly />
-    </label>
-    <label class="booking-field">
-      To
-      <input id="bookingReturnTo" readonly />
-    </label>
-    <label class="booking-field">
-      Return date
-      <input id="bookingReturn" readonly />
-    </label>
-    <label class="booking-field">
-      Return time
-      <input id="bookingReturnTime" readonly />
-    </label>
-    <label class="booking-field">
-      Cabin class
-      <input id="bookingReturnCabin" readonly />
-    </label>
-    <label class="booking-field">
-      Return fare
-      <input id="bookingReturnPrice" readonly />
-    </label>
-  </div>
-</section>
-
-<fieldset class="passenger-choice booking-readonly">
-  <legend>Passengers</legend>
-  <div class="booking-passengers">
-    <label class="booking-field">
-      Adults
-      <input id="bookingAdults" type="text" readonly />
-    </label>
-    <label class="booking-field">
-      Children
-      <input id="bookingChildren" type="text" readonly />
-    </label>
-    <label class="booking-field">
-      Infants
-      <input id="bookingInfants" type="text" readonly />
-    </label>
-  </div>
-</fieldset>
-            </div>
-
-            <h2 class="contact-heading">Your contact details</h2>
-            <div class="booking-grid">
-              <label class="booking-field">
-                Full name
-                <input name="customerName" autocomplete="name" required />
-              </label>
-              <label class="booking-field">
-                Email address
-                <input
-                  name="email"
-                  type="email"
-                  autocomplete="email"
-                  required
-                />
-              </label>
-              <label class="booking-field">
-                Phone number
-                <input name="phone" type="tel" autocomplete="tel" required />
-              </label>
-              <label class="booking-field">
-                ID type
-                <select name="idType" required>
-                  <option value="">Choose ID type</option>
-                  <option>NIN</option>
-                  <option>International passport</option>
-                  <option>Driver’s licence</option>
-                  <option>Voter’s card</option>
-                  <option>Other valid ID</option>
-                </select>
-              </label>
-
-              <label class="booking-field">
-                ID number
-                <input
-                  name="idNumber"
-                  type="text"
-                  autocomplete="off"
-                  required
-                />
-              </label>
-            </div>
-
-            <label class="booking-field booking-notes">
-              Extra details (optional)
-              <textarea
-                name="notes"
-                rows="3"
-                placeholder="Add any other travel preferences"
-              ></textarea>
-            </label>
-
-            <button class="btn booking-submit" type="submit">
-              Request flight availability
-            </button>
-            <p class="booking-note">
-              UBBO Travels will confirm flight availability and pricing with
-              you. Submitting this request does not reserve a ticket.
-            </p>
-          </form>
+            <a class="btn booking-submit" id="paymentLink" href="payment.html">
+              Continue to payment
+            </a>
+          </article>
         </div>
       </section>
     </main>
 
-   <script>
-  (() => {
-    const form = document.getElementById("bookingRequestForm");
-    if (!form) return;
-
-    const params = new URLSearchParams(window.location.search);
-    const get = (name, fallback = "") => params.get(name) || fallback;
-
-    const setValue = (id, value) => {
-      const field = document.getElementById(id);
-      if (field) field.value = value;
-    };
-
-    const formatPrice = (value) => {
-      const amount = Number(value);
-      return Number.isFinite(amount) && amount > 0
-        ? `₦${amount.toLocaleString("en-NG")}`
-        : "";
-    };
-
-    const isRoundTrip = get("trip") === "round-trip";
-    const tripLabel = document.getElementById("bookingTrip");
-
-    if (tripLabel) {
-      tripLabel.textContent = isRoundTrip ? "Round trip" : "One way";
-    }
-
-    setValue("bookingFrom", get("from"));
-    setValue("bookingTo", get("to"));
-    setValue("bookingDeparture", get("departure"));
-    setValue("bookingDepartureTime", get("departureTime"));
-    setValue("bookingCabin", get("cabin").toUpperCase());
-    setValue("bookingDeparturePrice", formatPrice(get("departurePrice")));
-
-    setValue("bookingAdults", get("adults", "1"));
-    setValue("bookingChildren", get("children", "0"));
-    setValue("bookingInfants", get("infants", "0"));
-
-    const returnDetails = document.getElementById("bookingReturnDetails");
-
-    if (returnDetails) {
-      returnDetails.hidden = !isRoundTrip;
-    }
-
-    if (isRoundTrip) {
-      setValue("bookingReturnFrom", get("to"));
-      setValue("bookingReturnTo", get("from"));
-      setValue("bookingReturn", get("return"));
-      setValue("bookingReturnTime", get("returnTime"));
-      setValue("bookingReturnCabin", get("returnCabin").toUpperCase());
-      setValue("bookingReturnPrice", formatPrice(get("returnPrice")));
-    }
-
-    form.addEventListener("submit", (event) => {
-      event.preventDefault();
-
-      const data = new FormData(form);
-      const fieldValue = (id) =>
-        document.getElementById(id)?.value || "";
-
-      const subject = "Flight availability request";
-      const details = [
-        `Trip type: ${isRoundTrip ? "Round trip" : "One way"}`,
-        `From: ${fieldValue("bookingFrom")}`,
-        `To: ${fieldValue("bookingTo")}`,
-        `Departure date: ${fieldValue("bookingDeparture")}`,
-        `Departure time: ${fieldValue("bookingDepartureTime")}`,
-        `Departure cabin: ${fieldValue("bookingCabin")}`,
-        `Departure fare: ${fieldValue("bookingDeparturePrice")}`,
-        ...(isRoundTrip
-          ? [
-              `Return date: ${fieldValue("bookingReturn")}`,
-              `Return time: ${fieldValue("bookingReturnTime")}`,
-              `Return cabin: ${fieldValue("bookingReturnCabin")}`,
-              `Return fare: ${fieldValue("bookingReturnPrice")}`,
-            ]
-          : []),
-        `Adults: ${fieldValue("bookingAdults")}`,
-        `Children: ${fieldValue("bookingChildren")}`,
-        `Infants: ${fieldValue("bookingInfants")}`,
-        "",
-        `Name: ${data.get("customerName") || ""}`,
-        `Email: ${data.get("email") || ""}`,
-        `Phone: ${data.get("phone") || ""}`,
-        `ID type: ${data.get("idType") || ""}`,
-        `ID number: ${data.get("idNumber") || ""}`,
-        `Extra details: ${data.get("notes") || "None"}`,
-      ].join("\n");
-
-      const mailto =
-        `mailto:info@ubbotravels.com?subject=${encodeURIComponent(subject)}` +
-        `&body=${encodeURIComponent(details)}`;
-
-      window.location.href = mailto;
-    });
-  })();
-</script>
-
-    <footer class="site-footer">
+    <footer class="foot">
       <div class="container">
-        <div>
-          <h3>UBBO Travels</h3>
-          <p>Flights, visas and holiday packages from Abuja.</p>
+        <a class="foot-brand" href="index.html">UBBO<span>Travels</span></a>
+
+        <div class="foot-cols">
+          <div>
+            <h4>Booking</h4>
+            <ul>
+              <li><a href="booking.html">Book now</a></li>
+              <li><a href="destinations.html">Destinations</a></li>
+              <li><a href="contact.html">Manage booking</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Services</h4>
+            <ul>
+              <li><a href="booking.html">Flights</a></li>
+              <li><a href="contact.html">Visa support</a></li>
+              <li><a href="destinations.html">Holiday packages</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Company</h4>
+            <ul>
+              <li><a href="about.html">About Us</a></li>
+              <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Support</h4>
+            <ul>
+              <li><a href="tel:+2349061311190">+234 906 131 1190</a></li>
+              <li>
+                <a href="mailto:info@ubbotravels.com">info@ubbotravels.com</a>
+              </li>
+              <li>Abuja, Nigeria</li>
+            </ul>
+          </div>
         </div>
-        <div>
-          <h3>Contact</h3>
-          <p><a href="mailto:info@ubbotravels.com">info@ubbotravels.com</a></p>
-          <p><a href="tel:+2349061311190">+234 906 131 1190</a></p>
-          <p>Abuja, Nigeria</p>
+
+        <div class="foot-bottom">
+          <p>© 2026 UBBO Travels. All rights reserved.</p>
+          <div class="socials">
+            <a href="#" aria-label="Facebook"
+              ><svg viewBox="0 0 24 24">
+                <path
+                  d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"
+                /></svg
+            ></a>
+            <a href="#" aria-label="Instagram"
+              ><svg viewBox="0 0 24 24">
+                <rect x="2" y="2" width="20" height="20" rx="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <path d="M17.5 6.5h.01" /></svg
+            ></a>
+            <a href="#" aria-label="LinkedIn"
+              ><svg viewBox="0 0 24 24">
+                <path
+                  d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"
+                />
+                <rect x="2" y="9" width="4" height="12" />
+                <circle cx="4" cy="4" r="2" /></svg
+            ></a>
+            <a href="#" aria-label="YouTube"
+              ><svg viewBox="0 0 24 24">
+                <path
+                  d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"
+                />
+                <path d="M9.75 15.02l5.75-3.27-5.75-3.27z" /></svg
+            ></a>
+          </div>
         </div>
       </div>
     </footer>
+    <script>
+      (() => {
+        const params = new URLSearchParams(window.location.search);
+        document.getElementById("paymentLink").href =
+          `payment.html?${params.toString()}`;
+
+        let passengerInfo;
+
+        try {
+          passengerInfo = JSON.parse(
+            sessionStorage.getItem("ubboPassengerInfo") || "null",
+          );
+        } catch {
+          passengerInfo = null;
+        }
+
+        if (!passengerInfo) {
+          window.location.replace(
+            `Passenger-information.html?${params.toString()}`,
+          );
+          return;
+        }
+
+        const tripList = document.getElementById("reviewTrip");
+        const contactList = document.getElementById("reviewContact");
+        const passengerList = document.getElementById("reviewPassengers");
+
+        if (!tripList || !contactList || !passengerList) {
+          console.error(
+            "Booking review elements are missing from booking.html.",
+          );
+          return;
+        }
+
+        function addRow(list, label, value) {
+          const term = document.createElement("dt");
+          const description = document.createElement("dd");
+
+          term.textContent = label;
+          description.textContent = value || "—";
+
+          list.append(term, description);
+        }
+
+        function formatPrice(value) {
+          const amount = Number(value);
+
+          return Number.isFinite(amount) && amount > 0
+            ? `₦${amount.toLocaleString("en-NG")}`
+            : "—";
+        }
+
+        const isRoundTrip = params.get("trip") === "round-trip";
+
+        addRow(tripList, "Trip type", isRoundTrip ? "Round trip" : "One way");
+        addRow(tripList, "From", params.get("from"));
+        addRow(tripList, "To", params.get("to"));
+        addRow(tripList, "Departure date", params.get("departure"));
+        addRow(tripList, "Departure time", params.get("departureTime"));
+        addRow(tripList, "Departure cabin", params.get("cabin")?.toUpperCase());
+        addRow(
+          tripList,
+          "Departure fare",
+          formatPrice(params.get("departurePrice")),
+        );
+
+        if (isRoundTrip) {
+          addRow(tripList, "Return from", params.get("to"));
+          addRow(tripList, "Return to", params.get("from"));
+          addRow(tripList, "Return date", params.get("return"));
+          addRow(tripList, "Return time", params.get("returnTime"));
+          addRow(
+            tripList,
+            "Return cabin",
+            params.get("returnCabin")?.toUpperCase(),
+          );
+          addRow(
+            tripList,
+            "Return fare",
+            formatPrice(params.get("returnPrice")),
+          );
+        }
+
+        const contact = passengerInfo.contact || {};
+        addRow(contactList, "Name", contact.name);
+        addRow(contactList, "Email", contact.email);
+        addRow(contactList, "Phone", contact.phone);
+
+        const passengers = Array.isArray(passengerInfo.passengers)
+          ? passengerInfo.passengers
+          : [];
+
+        passengers.forEach((passenger, index) => {
+          const card = document.createElement("section");
+          card.className = "passenger-review-card";
+
+          const heading = document.createElement("h3");
+          heading.textContent = `${passenger.type || "Passenger"} ${index + 1}`;
+
+          const details = document.createElement("dl");
+          details.className = "review-list";
+
+          addRow(details, "Full name", passenger.name);
+          addRow(details, "Date of birth", passenger.dateOfBirth);
+          addRow(details, "ID type", passenger.idType);
+          addRow(details, "ID number", passenger.idNumber);
+
+          card.append(heading, details);
+          passengerList.append(card);
+        });
+      })();
+    </script>
   </body>
 </html>

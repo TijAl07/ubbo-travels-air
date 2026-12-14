@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bank transfer | UBBO Travels</title>
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <style>
+      .transfer-page {
+        padding: 36px 0;
+        background: #f4f6f9;
+      }
+      .transfer-card {
+        box-sizing: border-box;
+        width: min(100% - 32px, 700px);
+        margin: auto;
+        padding: 24px;
+        border: 1px solid #d9e0e8;
+        border-radius: 12px;
+        background: #fff;
+      }
+      .transfer-account {
+        margin: 18px 0;
+        padding: 16px;
+        border: 1px solid #d9e0e8;
+        border-radius: 8px;
+        background: #f8fafc;
+      }
+      .transfer-account p {
+        margin: 7px 0;
+        overflow-wrap: anywhere;
+      }
+      .transfer-card label {
+        display: grid;
+        gap: 7px;
+        margin: 16px 0;
+      }
+      .transfer-card input {
+        box-sizing: border-box;
+        width: 100%;
+        min-height: 44px;
+        padding: 10px;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+      }
+      .transfer-status {
+        margin-top: 16px;
+        font-weight: 700;
+      }
+      @media (max-width: 520px) {
+        .transfer-card {
+          padding: 18px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header class="site-header">
+      <div class="container">
+        <a class="brand" href="index.html">UBBO<span>Travels</span></a>
+      </div>
+    </header>
+
+    <main class="transfer-page">
+      <section class="transfer-card">
+        <h1>Bank transfer</h1>
+        <p>
+          Transfer the displayed amount, then submit your transaction reference
+          for the company to review.
+        </p>
+
+        <div class="transfer-account">
+          <h2 id="accountCurrency">Account details</h2>
+          <p><strong>Bank: </strong> Zenith bank</p>
+          <p><strong>Account name: </strong>UBBO Travels</p>
+          <p><strong>Account number: </strong>2376517662</p>
+          <p><strong>Amount:</strong> <span id="transferAmount">—</span></p>
+        </div>
+
+        <form id="transferForm">
+          <label>
+            Bank transaction reference
+            <input name="transactionReference" required />
+          </label>
+
+          <label>
+            Transfer receipt (optional)
+            <input name="receipt" type="file" accept="image/*,.pdf" />
+          </label>
+
+          <button class="btn" type="submit">Submit for confirmation</button>
+          <p class="transfer-status" id="transferStatus" aria-live="polite"></p>
+        </form>
+
+        <p>
+          <a id="returnToPayment" href="payment.html">Back to payment</a>
+        </p>
+      </section>
+    </main>
+
+    <script>
+      (() => {
+        const params = new URLSearchParams(window.location.search);
+        const currency = params.get("currency") || "NGN";
+        const amount = params.get("payableAmount") || "";
+
+        document.getElementById("accountCurrency").textContent =
+          `${currency} bank account`;
+        document.getElementById("transferAmount").textContent = amount
+          ? `${currency} ${Number(amount).toLocaleString()}`
+          : "—";
+        document.getElementById("returnToPayment").href =
+          `payment.html?${params.toString()}`;
+
+        document
+          .getElementById("transferForm")
+          .addEventListener("submit", (event) => {
+            event.preventDefault();
+            document.getElementById("transferStatus").textContent =
+              "This front-end preview does not send transfer details to staff yet. Backend confirmation will be connected later.";
+          });
+      })();
+    </script>
+  </body>
+</html>

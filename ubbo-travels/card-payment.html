@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Card payment | UBBO Travels</title>
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <style>
+      .card-pay-page {
+        padding: 36px 0;
+        background: #f4f6f9;
+      }
+      .card-pay-panel {
+        box-sizing: border-box;
+        width: min(100% - 32px, 650px);
+        margin: auto;
+        padding: 24px;
+        border: 1px solid #d9e0e8;
+        border-radius: 12px;
+        background: #fff;
+      }
+      .card-pay-panel p {
+        color: var(--muted, #65758b);
+        line-height: 1.6;
+      }
+      @media (max-width: 520px) {
+        .card-pay-panel {
+          padding: 18px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header class="site-header">
+      <div class="container">
+        <a class="brand" href="index.html">UBBO<span>Travels</span></a>
+      </div>
+    </header>
+
+    <main class="card-pay-page">
+      <section class="card-pay-panel">
+        <h1>Card payment</h1>
+        <p>Selected provider: <strong id="providerName">—</strong></p>
+        <p>Payment currency: <strong id="currencyName">—</strong></p>
+        <p>Amount: <strong id="cardAmount">—</strong></p>
+        <p id="cardStatus" aria-live="polite">
+          Secure card checkout will be connected when the payment backend is
+          ready.
+        </p>
+        <a class="btn" id="backToPayment" href="payment.html"
+          >Back to payment</a
+        >
+      </section>
+    </main>
+
+    <script>
+      (() => {
+        const params = new URLSearchParams(window.location.search);
+        const currency = params.get("currency") || "NGN";
+        const amount = params.get("payableAmount") || "";
+
+        document.getElementById("providerName").textContent =
+          params.get("provider") || "Not selected";
+        document.getElementById("currencyName").textContent = currency;
+        document.getElementById("cardAmount").textContent = amount
+          ? `${currency} ${Number(amount).toLocaleString()}`
+          : "—";
+        document.getElementById("backToPayment").href =
+          `payment.html?${params.toString()}`;
+      })();
+    </script>
+  </body>
+</html>
