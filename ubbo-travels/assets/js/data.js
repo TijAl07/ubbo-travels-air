@@ -15,7 +15,7 @@ const destinations = [
     nights: 7,
     price: 1800000,
     popular: true,
-    image: "makkah.jpg",
+    image: "Makkah.jpg",
     description: `Saudi Arabia’s holiest city and the birthplace of the Prophet Muhammad. It is home to the Masjid al-Haram and the Kaaba, toward which Muslims pray. Pilgrims visit for Hajj and Umrah; non-Muslims are not permitted to enter the city.`,
     colors: ["#0b2545", "#1d6fd1"],
   },
